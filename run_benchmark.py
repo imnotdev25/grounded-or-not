@@ -3,11 +3,13 @@
 import argparse
 import csv
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
+from math import isclose
 from pathlib import Path
 
 from checker import check, normalize, statements
 from retrieval import METHODS, PassageIndex
+from similarity import cosine_similarity
 
 
 DATA = Path(__file__).resolve().parent / "benchmark"
@@ -18,6 +20,8 @@ def evaluate(suite: str = "core") -> dict:
     policies = json.loads((DATA / "policies.json").read_text(encoding="utf-8"))
     with (DATA / SUITES[suite]).open(encoding="utf-8", newline="") as handle:
         claims = list(csv.DictReader(handle, delimiter="\t"))
+    source_clauses = {case["group"]: case["source_clause"] for case in claims
+                      if case.get("source_clause")}
 
     indexes = {}
     for name, policy in policies.items():
@@ -69,7 +73,13 @@ def evaluate(suite: str = "core") -> dict:
             },
         })
         if suite == "adversarial":
-            details[-1].update(group=case["group"], variant=case["variant"])
+            source_clause = source_clauses[case["group"]]
+            details[-1].update(
+                group=case["group"],
+                variant=case["variant"],
+                source_clause=source_clause,
+                cosine_similarity=cosine_similarity(claim, source_clause),
+            )
 
     evidence_cases = sum(bool(case["section"]) for case in claims)
     for metrics in retrieval.values():
@@ -92,6 +102,7 @@ def evaluate(suite: str = "core") -> dict:
               "exact_verdicts": verdicts, "by_label": by_label, "cases": details}
     if suite == "adversarial":
         report["stress_test"] = summarize_perturbations(details)
+        report["similarity"] = compare_similarity(details)
     return report
 
 
@@ -107,6 +118,28 @@ def summarize_perturbations(cases: list[dict]) -> dict:
         group_results[case["group"]].append(correct)
     return {"by_variant": dict(by_variant), "groups": len(group_results),
             "groups_all_correct": sum(all(results) for results in group_results.values())}
+
+
+def compare_similarity(cases: list[dict]) -> dict:
+    """Compare direct cosine scores against the source clause for each matched pair."""
+    groups = defaultdict(dict)
+    for case in cases:
+        groups[case["group"]][case["variant"]] = case["cosine_similarity"]
+
+    comparison = {}
+    for variant in ("near_miss", "scope_flip"):
+        counts = Counter(paraphrase_higher=0, tied=0, contradiction_higher=0)
+        for group in groups.values():
+            paraphrase = group["paraphrase"]
+            contradiction = group[variant]
+            if isclose(paraphrase, contradiction, abs_tol=1e-12):
+                counts["tied"] += 1
+            elif paraphrase > contradiction:
+                counts["paraphrase_higher"] += 1
+            else:
+                counts["contradiction_higher"] += 1
+        comparison[variant] = dict(counts)
+    return comparison
 
 
 if __name__ == "__main__":

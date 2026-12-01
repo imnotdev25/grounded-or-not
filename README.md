@@ -32,6 +32,15 @@ python3 checker.py examples/mixed/reference.txt examples/mixed/answer.txt --retr
 
 Use `bm25` for keyword ranking with term-frequency saturation and passage-length normalization, or `tfidf` for cosine similarity on TF-IDF term vectors. Each adds a ranked `candidates` array of passage text and scores. Scores measure lexical relevance, and exact matching still determines the verdict. A candidate may contradict the claim. The original command and Python function are unchanged.
 
+## Compare two texts
+
+```sh
+python3 similarity.py "Refunds take seven days" "Refunds take ten days"
+python3 similarity.py --files examples/mixed/reference.txt examples/mixed/answer.txt
+```
+
+The command prints a symmetric score from 0 to 1. It fits TF-IDF weights on the two inputs and computes cosine similarity between their word vectors. A score of 0 means the texts share no tokens or one has no tokens. A score of 1 means their weighted word vectors point in the same direction. For Python callers, use `similarity.cosine_similarity(first, second)`.
+
 ## Benchmark on published policy documents
 
 ```sh
@@ -78,6 +87,17 @@ The [100 stress inputs](benchmark/adversarial.tsv) are separate from the 124-cla
 There were 25 false rejections, zero false acceptances, and zero groups with all five decisions correct. A baseline that always returns `unsupported` would score 60/100. The five formatting failures changed straight or curly quotation marks or apostrophes.
 
 TF-IDF found the labeled section at rank one for 69/80 claims with evidence, and BM25 for 73/80. Both found it in the top three for 80/80 and returned candidates for all 60 unsupported claims. Section matches measure where retrieval looked. A result from the correct section can still contain the wrong passage or contradict the claim. This suite uses single authored claims, shared source clauses, and the same five policy documents as the core set.
+
+### Cosine similarity on matched claims
+
+For each of the 20 groups, compare the supported paraphrase and the two contradictions against the same original source clause. The adversarial JSON report includes each pair of texts, its cosine score, and the totals for wins, losses, and ties.
+
+| Comparison | Paraphrase scores higher | Contradiction scores higher |
+| --- | ---: | ---: |
+| Paraphrase vs. near miss | 6/20 | 14/20 |
+| Paraphrase vs. scope change | 14/20 | 6/20 |
+
+There were no ties. Against a source clause that prohibits processing fees, removing the word “not” scored 0.927, and the supported paraphrase scored 0.507. Cosine measures word overlap here, so the verifier keeps its separate exact-match decision.
 
 ## What to try next
 

@@ -7,7 +7,8 @@ from collections import Counter, defaultdict
 
 from checker import normalize, statements
 from retrieval import METHODS, PassageIndex
-from run_benchmark import DATA, evaluate
+from run_benchmark import DATA, compare_similarity, evaluate
+from similarity import cosine_similarity
 
 
 class RetrievalTest(unittest.TestCase):
@@ -97,9 +98,40 @@ class RetrievalTest(unittest.TestCase):
                 self.assertEqual(len({case["document"] for case in members}), 1)
                 self.assertEqual(len({case["gold_section"] for case in members
                                       if case["gold_section"]}), 1)
+                source = {case["source_clause"] for case in members}
+                self.assertEqual(len(source), 1)
+                anchor = next(case for case in members if case["variant"] == "format")
+                passages = policies[anchor["document"]]["passages"][anchor["gold_section"]]
+                self.assertIn(source.pop(), statements(passages))
         summary = report["stress_test"]
         self.assertEqual(summary["groups"], len(groups))
         self.assertEqual(sum(item["claims"] for item in summary["by_variant"].values()), 100)
         verdicts = report["exact_verdicts"]
         self.assertEqual(sum(item["correct"] for item in summary["by_variant"].values()),
                          verdicts["true_positive"] + verdicts["true_negative"])
+        for counts in report["similarity"].values():
+            self.assertEqual(sum(counts.values()), len(groups))
+
+    def test_similarity_distinguishes_wins_losses_and_ties(self):
+        cases = [
+            {"group": "A01", "variant": "paraphrase", "cosine_similarity": 0.5},
+            {"group": "A01", "variant": "near_miss", "cosine_similarity": 0.5},
+            {"group": "A01", "variant": "scope_flip", "cosine_similarity": 0.2},
+            {"group": "A02", "variant": "paraphrase", "cosine_similarity": 0.4},
+            {"group": "A02", "variant": "near_miss", "cosine_similarity": 0.8},
+            {"group": "A02", "variant": "scope_flip", "cosine_similarity": 0.1},
+        ]
+        results = compare_similarity(cases)
+        self.assertEqual(results["near_miss"],
+                         {"paraphrase_higher": 0, "tied": 1, "contradiction_higher": 1})
+        self.assertEqual(results["scope_flip"],
+                         {"paraphrase_higher": 2, "tied": 0, "contradiction_higher": 0})
+
+    def test_direct_cosine_similarity(self):
+        self.assertAlmostEqual(cosine_similarity("Refunds apply", "refunds APPLY!"), 1.0)
+        self.assertEqual(cosine_similarity("refunds", "shipping"), 0.0)
+        self.assertEqual(cosine_similarity("", "refunds"), 0.0)
+        score = cosine_similarity("card refunds", "refunds require a receipt")
+        self.assertGreater(score, 0.0)
+        self.assertLess(score, 1.0)
+        self.assertAlmostEqual(score, cosine_similarity("refunds require a receipt", "card refunds"))
