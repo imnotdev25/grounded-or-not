@@ -1,0 +1,77 @@
+"""Evaluate evidence retrieval and exact-match verdicts on labeled policy claims."""
+
+import csv
+import json
+from pathlib import Path
+
+from checker import check, normalize, statements
+from retrieval import METHODS, PassageIndex
+
+
+DATA = Path(__file__).resolve().parent / "benchmark"
+
+
+def evaluate() -> dict:
+    policies = json.loads((DATA / "policies.json").read_text(encoding="utf-8"))
+    with (DATA / "claims.tsv").open(encoding="utf-8", newline="") as handle:
+        claims = list(csv.DictReader(handle, delimiter="\t"))
+
+    indexes = {}
+    for name, policy in policies.items():
+        sections = []
+        passages = []
+        for section, text in policy["passages"].items():
+            candidates = statements(text)
+            sections.extend([section] * len(candidates))
+            passages.extend(candidates)
+        indexes[name] = (sections, PassageIndex(passages))
+
+    verdicts = {"true_positive": 0, "true_negative": 0, "false_positive": 0, "false_negative": 0}
+    retrieval = {method: {"hit_at_1": 0, "hit_at_3": 0, "reciprocal_rank_sum_at_3": 0.0,
+                          "unsupported_with_candidates": 0}
+                 for method in ("exact", *METHODS)}
+    details = []
+    for case in claims:
+        claim, label, gold = case["claim"], case["label"], case["section"]
+        sections, index = indexes[case["document"]]
+        document = "\n".join(index.passages)
+        predicted = check(document, claim)[0]["verdict"]
+        positive = label == "supported"
+        accepted = predicted == "supported"
+        correctness = "true" if accepted == positive else "false"
+        decision = "positive" if accepted else "negative"
+        verdicts[f"{correctness}_{decision}"] += 1
+
+        rankings = {"exact": [i for i, text in enumerate(index.passages)
+                              if normalize(text) == normalize(claim)][:3]}
+        for method in METHODS:
+            rankings[method] = [i for i, _ in index.rank(claim, method)]
+
+        ranks = {}
+        for method, positions in rankings.items():
+            rank = next((n for n, i in enumerate(positions, 1) if sections[i] == gold), None)
+            ranks[method] = rank
+            retrieval[method]["hit_at_1"] += rank == 1
+            retrieval[method]["hit_at_3"] += rank is not None
+            retrieval[method]["reciprocal_rank_sum_at_3"] += 1 / rank if rank else 0
+            retrieval[method]["unsupported_with_candidates"] += not positive and bool(positions)
+        details.append({
+            "id": case["id"], "document": case["document"], "label": label,
+            "claim": claim, "verdict": predicted, "gold_section": gold or None,
+            "rank_at_3": ranks,
+            "candidate_sections": {
+                method: [sections[i] for i in positions]
+                for method, positions in rankings.items()
+            },
+        })
+
+    evidence_cases = sum(bool(case["section"]) for case in claims)
+    for metrics in retrieval.values():
+        reciprocal_sum = metrics.pop("reciprocal_rank_sum_at_3")
+        metrics["mrr_at_3"] = round(reciprocal_sum / evidence_cases, 3)
+    return {"claims": len(claims), "evidence_cases": evidence_cases, "retrieval": retrieval,
+            "exact_verdicts": verdicts, "cases": details}
+
+
+if __name__ == "__main__":
+    print(json.dumps(evaluate(), indent=2))

@@ -1,0 +1,25 @@
+id	document	label	section	claim
+F01	ftc	supported	429.0	(c) Seller —Any person, partnership, corporation, or association engaged in the door-to-door sale of consumer goods or services.
+F02	ftc	supported	429.0	Saturday counts as a business day unless it is a federal holiday.
+F03	ftc	supported	429.1	The seller must orally explain the buyer’s cancellation right at the time of signing or purchase.
+F04	ftc	supported	429.3	Sales of arts or crafts at fairs are exempt from this rule.
+F05	ftc	contradicted	429.0	Sunday counts as a business day under the door-to-door sales rule.
+F06	ftc	contradicted	429.1	After receipt of valid cancellation notice, the seller has 30 business days to refund all payments.
+F07	ftc	contradicted	429.1	The seller can require the buyer to waive cancellation rights in a door-to-door sales contract.
+F08	ftc	absent		Sellers must provide a toll-free customer support number.
+B01	boarding	supported	250.1	Fare means the price paid for air transportation including all mandatory taxes and fees.
+B02	boarding	supported	250.2b	For an oversold flight, carriers must seek volunteers before applying other boarding priorities.
+B03	boarding	supported	250.3	Check-in time can be a factor in deciding who loses a seat on an oversold flight.
+B04	boarding	supported	250.8	Generally, carriers tender denied boarding compensation where and on the day the denial occurs.
+B05	boarding	contradicted	250.1	Fare excludes mandatory taxes and fees.
+B06	boarding	contradicted	250.2b	Carriers can apply boarding priority for an oversold flight before asking for volunteers.
+B07	boarding	contradicted	250.11	Required overbooking notices included with tickets sold in the United States can be printed in 8-point type.
+B08	boarding	absent		Airlines must serve complimentary meals on flights lasting over four hours.
+R01	refunds	supported	260.2	Business days means Monday through Friday, excluding Federal holidays in the United States.
+R02	refunds	supported	260.7	A customer must actively agree to take travel credits instead of a refund.
+R03	refunds	supported	260.10	The refund generally goes back to the original form of payment.
+R04	refunds	supported	260.11	A carrier’s contract of carriage cannot include provisions that conflict with its obligations under this part.
+R05	refunds	contradicted	260.2	A prompt refund on a credit card purchase can take 30 business days.
+R06	refunds	contradicted	260.5	A carrier must automatically refund a lost checked bag fee even if the passenger never files a report.
+R07	refunds	contradicted	260.7	The carrier may treat silence as consent to a travel voucher instead of a refund.
+R08	refunds	absent		Airlines must cover the cost of airport parking after a flight cancellation.
