@@ -58,6 +58,7 @@ def evaluate() -> dict:
         details.append({
             "id": case["id"], "document": case["document"], "label": label,
             "claim": claim, "verdict": predicted, "gold_section": gold or None,
+            "rationale": case["rationale"],
             "rank_at_3": ranks,
             "candidate_sections": {
                 method: [sections[i] for i in positions]
@@ -69,8 +70,21 @@ def evaluate() -> dict:
     for metrics in retrieval.values():
         reciprocal_sum = metrics.pop("reciprocal_rank_sum_at_3")
         metrics["mrr_at_3"] = round(reciprocal_sum / evidence_cases, 3)
+    by_label = {}
+    for label in ("supported", "contradicted", "absent"):
+        cases = [case for case in details if case["label"] == label]
+        summary = {
+            "claims": len(cases),
+            "accepted": sum(case["verdict"] == "supported" for case in cases),
+        }
+        if label != "absent":
+            summary["hit_at_3"] = {
+                method: sum(case["rank_at_3"][method] is not None for case in cases)
+                for method in retrieval
+            }
+        by_label[label] = summary
     return {"claims": len(claims), "evidence_cases": evidence_cases, "retrieval": retrieval,
-            "exact_verdicts": verdicts, "cases": details}
+            "exact_verdicts": verdicts, "by_label": by_label, "cases": details}
 
 
 if __name__ == "__main__":

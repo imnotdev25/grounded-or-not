@@ -38,18 +38,28 @@ Use `bm25` for keyword ranking with term-frequency saturation and passage-length
 python3 run_benchmark.py
 ```
 
-The benchmark runs offline against [2025 annual CFR snapshots](benchmark/policies.json) from GovInfo. The snapshots include section headings and paragraph text, with XML markup and layout whitespace removed. Each of the [24 hand-labeled claims](benchmark/claims.tsv) is evaluated against its assigned document. There are 12 supported claims (three verbatim and nine paraphrases), nine contradictions, and three claims with no labeled evidence.
+The benchmark runs offline against [2025 annual CFR snapshots](benchmark/policies.json) from GovInfo. Each of the [124 labeled claims](benchmark/claims.tsv) is evaluated against its assigned document. The set contains 62 supported claims (three verbatim and 59 paraphrases), 44 contradictions, and 18 claims whose facts are absent from the assigned snapshot. Every label has a rationale. Supported and contradicted claims also identify a reference section.
 
-- [FTC cooling-off rule, 16 CFR Part 429](https://www.govinfo.gov/content/pkg/CFR-2025-title16-vol1/xml/CFR-2025-title16-vol1-part429.xml)
-- [Oversales and denied boarding, 14 CFR Part 250](https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol4/xml/CFR-2025-title14-vol4-part250.xml)
-- [Airline refunds, 14 CFR Part 260](https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol4/xml/CFR-2025-title14-vol4-part260.xml)
+- FTC cooling-off rule, 16 CFR Part 429. [PDF](https://www.govinfo.gov/content/pkg/CFR-2025-title16-vol1/pdf/CFR-2025-title16-vol1-part429.pdf) · [XML](https://www.govinfo.gov/content/pkg/CFR-2025-title16-vol1/xml/CFR-2025-title16-vol1-part429.xml)
+- Oversales and denied boarding, 14 CFR Part 250. [PDF](https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol4/pdf/CFR-2025-title14-vol4-part250.pdf) · [XML](https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol4/xml/CFR-2025-title14-vol4-part250.xml)
+- Airline refunds, 14 CFR Part 260. [PDF](https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol4/pdf/CFR-2025-title14-vol4-part260.pdf) · [XML](https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol4/xml/CFR-2025-title14-vol4-part260.xml)
+- Mail, Internet, or telephone orders, 16 CFR Part 435. [PDF](https://www.govinfo.gov/content/pkg/CFR-2025-title16-vol1/pdf/CFR-2025-title16-vol1-part435.pdf) · [XML](https://www.govinfo.gov/content/pkg/CFR-2025-title16-vol1/xml/CFR-2025-title16-vol1-part435.xml)
+- Written consumer product warranties, 16 CFR Part 701. [PDF](https://www.govinfo.gov/content/pkg/CFR-2025-title16-vol1/pdf/CFR-2025-title16-vol1-part701.pdf) · [XML](https://www.govinfo.gov/content/pkg/CFR-2025-title16-vol1/xml/CFR-2025-title16-vol1-part701.xml)
 
-The rankers score the same sentence and line passages used by the CLI. A hit means at least one returned passage came from the hand-labeled section, which may support or contradict the claim. This section-level metric uses the 21 claims with a labeled section. MRR@3 averages the reciprocal rank of the first hit, counting misses as zero.
+The rankers score the same sentence and line passages used by the CLI. A hit means at least one returned passage came from the labeled section, which can contain both relevant and irrelevant passages. This section-level metric uses the 106 claims with a labeled section. MRR@3 averages the reciprocal rank of the first hit, counting misses as zero. The JSON report includes a breakdown by label and the candidate sections for each claim.
 
 | Method | Hits at 1 | Hits at 3 | MRR@3 |
 | --- | ---: | ---: | ---: |
-| Exact match | 3/21 | 3/21 | 0.143 |
-| TF-IDF cosine | 18/21 | 20/21 | 0.897 |
-| BM25 | 20/21 | 20/21 | 0.952 |
+| Exact match | 3/106 | 3/106 | 0.028 |
+| TF-IDF cosine | 92/106 | 102/106 | 0.910 |
+| BM25 | 91/106 | 102/106 | 0.906 |
 
-The exact-match verdict accepted 3 of 12 supported claims and rejected all 12 unsupported claims. Both rankers returned candidates for all 12 unsupported claims. Both missed the labeled section for R07, the claim that silence can count as accepting a travel voucher. This benchmark is a small, authored sample with section-level labels. A next experiment would test a local entailment model on the retrieved evidence using independently labeled claims, including low-overlap paraphrases and close contradictions.
+The exact-match verifier accepted 3 of 62 supported claims and rejected all 62 unsupported claims. Both rankers returned candidates for all 62 unsupported claims. Both also missed the designated section for B10, which tests whether accepting compensation makes an involuntarily bumped passenger a volunteer.
+
+The snapshots contain extracted regulatory text, including section headings and paragraphs. The claims were authored for this benchmark and have had one labeling pass. Results describe these five documents and may change on authentic support answers or new policies.
+
+## What to try next
+
+1. **Test a local three-way entailment model.** Compare the model on hand-labeled evidence and on retrieved passages. The gap would help identify how much error comes from retrieval. Track false support on contradictions and absent claims alongside macro F1. [ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/) · [DeBERTa NLI model card](https://huggingface.co/cross-encoder/nli-deberta-v3-small)
+2. **Label exact evidence spans and test retrieval with surrounding context.** Some rules depend on a nearby exception or definition. Compare whole paragraphs and a reranker against BM25 and TF-IDF, and measure the exact evidence found as well as runtime. [FEVER](https://aclanthology.org/N18-1074/) · [BEIR](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html)
+3. **Evaluate full answers on held-out documents.** Use public-service dialogue from Doc2Dial to test claim extraction and separately score required facts that the answer leaves out. Reserve entire documents for final evaluation so related claims stay together. [Doc2Dial](https://aclanthology.org/2020.emnlp-main.652/) · [RAGChecker](https://arxiv.org/abs/2408.08067)

@@ -3,7 +3,9 @@ import json
 import subprocess
 import sys
 import unittest
+from collections import Counter
 
+from checker import normalize, statements
 from retrieval import METHODS, PassageIndex
 from run_benchmark import DATA, evaluate
 
@@ -37,9 +39,16 @@ class RetrievalTest(unittest.TestCase):
         policies = json.loads((DATA / "policies.json").read_text(encoding="utf-8"))
         with (DATA / "claims.tsv").open(encoding="utf-8", newline="") as handle:
             cases = list(csv.DictReader(handle, delimiter="\t"))
-        self.assertEqual(len({case["id"] for case in cases}), len(cases))
+        self.assertEqual(len(cases), 124)
+        self.assertEqual(len({case["id"] for case in cases}), 124)
+        self.assertEqual(len({normalize(case["claim"]) for case in cases}), 124)
+        self.assertEqual(Counter(case["label"] for case in cases),
+                         {"supported": 62, "contradicted": 44, "absent": 18})
         for case in cases:
             with self.subTest(case=case["id"]):
+                self.assertIn(case["document"], policies)
+                self.assertEqual(len(statements(case["claim"])), 1)
+                self.assertTrue(case["rationale"].strip())
                 if case["label"] == "absent":
                     self.assertFalse(case["section"])
                 else:
@@ -48,4 +57,10 @@ class RetrievalTest(unittest.TestCase):
         report = evaluate()
         self.assertEqual(report["claims"], len(cases))
         self.assertEqual(sum(report["exact_verdicts"].values()), len(cases))
-        self.assertEqual(report["retrieval"]["bm25"]["hit_at_3"], 20)
+        for method, metrics in report["retrieval"].items():
+            with self.subTest(method=method):
+                hits_by_label = sum(report["by_label"][label]["hit_at_3"][method]
+                                    for label in ("supported", "contradicted"))
+                self.assertEqual(metrics["hit_at_3"], hits_by_label)
+                self.assertLessEqual(metrics["hit_at_1"], metrics["hit_at_3"])
+                self.assertLessEqual(metrics["hit_at_3"], report["evidence_cases"])

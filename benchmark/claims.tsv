@@ -1,25 +1,125 @@
-id	document	label	section	claim
-F01	ftc	supported	429.0	(c) Seller —Any person, partnership, corporation, or association engaged in the door-to-door sale of consumer goods or services.
-F02	ftc	supported	429.0	Saturday counts as a business day unless it is a federal holiday.
-F03	ftc	supported	429.1	The seller must orally explain the buyer’s cancellation right at the time of signing or purchase.
-F04	ftc	supported	429.3	Sales of arts or crafts at fairs are exempt from this rule.
-F05	ftc	contradicted	429.0	Sunday counts as a business day under the door-to-door sales rule.
-F06	ftc	contradicted	429.1	After receipt of valid cancellation notice, the seller has 30 business days to refund all payments.
-F07	ftc	contradicted	429.1	The seller can require the buyer to waive cancellation rights in a door-to-door sales contract.
-F08	ftc	absent		Sellers must provide a toll-free customer support number.
-B01	boarding	supported	250.1	Fare means the price paid for air transportation including all mandatory taxes and fees.
-B02	boarding	supported	250.2b	For an oversold flight, carriers must seek volunteers before applying other boarding priorities.
-B03	boarding	supported	250.3	Check-in time can be a factor in deciding who loses a seat on an oversold flight.
-B04	boarding	supported	250.8	Generally, carriers tender denied boarding compensation where and on the day the denial occurs.
-B05	boarding	contradicted	250.1	Fare excludes mandatory taxes and fees.
-B06	boarding	contradicted	250.2b	Carriers can apply boarding priority for an oversold flight before asking for volunteers.
-B07	boarding	contradicted	250.11	Required overbooking notices included with tickets sold in the United States can be printed in 8-point type.
-B08	boarding	absent		Airlines must serve complimentary meals on flights lasting over four hours.
-R01	refunds	supported	260.2	Business days means Monday through Friday, excluding Federal holidays in the United States.
-R02	refunds	supported	260.7	A customer must actively agree to take travel credits instead of a refund.
-R03	refunds	supported	260.10	The refund generally goes back to the original form of payment.
-R04	refunds	supported	260.11	A carrier’s contract of carriage cannot include provisions that conflict with its obligations under this part.
-R05	refunds	contradicted	260.2	A prompt refund on a credit card purchase can take 30 business days.
-R06	refunds	contradicted	260.5	A carrier must automatically refund a lost checked bag fee even if the passenger never files a report.
-R07	refunds	contradicted	260.7	The carrier may treat silence as consent to a travel voucher instead of a refund.
-R08	refunds	absent		Airlines must cover the cost of airport parking after a flight cancellation.
+id	document	label	section	claim	rationale
+F01	ftc	supported	429.0	(c) Seller —Any person, partnership, corporation, or association engaged in the door-to-door sale of consumer goods or services.	(c) includes individuals, partnerships, corporations, and associations.
+F02	ftc	supported	429.0	Saturday counts as a business day unless it is a federal holiday.	(f) excludes Sundays and federal holidays from business days.
+F03	ftc	supported	429.1	The seller must orally explain the buyer’s cancellation right at the time of signing or purchase.	§ 429.1(e) requires oral notice when the contract is signed or the goods or services are purchased.
+F04	ftc	supported	429.3	Sales of arts or crafts at fairs are exempt from this rule.	§ 429.3(b) exempts fair and similar-place sales of arts and crafts.
+F05	ftc	contradicted	429.0	Sunday counts as a business day under the door-to-door sales rule.	(f) explicitly excludes Sunday.
+F06	ftc	contradicted	429.1	After receipt of valid cancellation notice, the seller has 30 business days to refund all payments.	§ 429.1(g)(i) requires repayment within ten business days after receipt of a valid notice.
+F07	ftc	contradicted	429.1	The seller can require the buyer to waive cancellation rights in a door-to-door sales contract.	§ 429.1(d) prohibits putting a waiver of cancellation rights in the contract or receipt.
+F08	ftc	absent		Sellers must provide a toll-free customer support number.	The part specifies cancellation disclosures and addresses but no toll-free number.
+B01	boarding	supported	250.1	Fare means the price paid for air transportation including all mandatory taxes and fees.	The definition of fare expressly includes mandatory taxes and fees.
+B02	boarding	supported	250.2b	For an oversold flight, carriers must seek volunteers before applying other boarding priorities.	§ 250.2b(a) makes requests for volunteers the first step.
+B03	boarding	supported	250.3	Check-in time can be a factor in deciding who loses a seat on an oversold flight.	§ 250.3(b)(1) lists check-in time.
+B04	boarding	supported	250.8	Generally, carriers tender denied boarding compensation where and on the day the denial occurs.	§ 250.8(a) sets that default, subject to paragraph (b).
+B05	boarding	contradicted	250.1	Fare excludes mandatory taxes and fees.	The definition of fare expressly includes mandatory taxes and fees.
+B06	boarding	contradicted	250.2b	Carriers can apply boarding priority for an oversold flight before asking for volunteers.	§ 250.2b(a) requires asking for volunteers first.
+B07	boarding	contradicted	250.11	Required overbooking notices included with tickets sold in the United States can be printed in 8-point type.	§ 250.11(b) requires at least 12-point type.
+B08	boarding	absent		Airlines must serve complimentary meals on flights lasting over four hours.	The part addresses oversales and compensation and supplies no duration-based meal requirement.
+R01	refunds	supported	260.2	Business days means Monday through Friday, excluding Federal holidays in the United States.	The definition uses weekdays and excludes federal holidays.
+R02	refunds	supported	260.7	A customer must actively agree to take travel credits instead of a refund.	§ 260.7 requires affirmative agreement.
+R03	refunds	supported	260.10	The refund generally goes back to the original form of payment.	§ 260.10 directs the refund back to the original payment form unless the consumer agrees to a cash equivalent.
+R04	refunds	supported	260.11	A carrier’s contract of carriage cannot include provisions that conflict with its obligations under this part.	§ 260.11 prohibits inconsistent contract terms.
+R05	refunds	contradicted	260.2	A prompt refund on a credit card purchase can take 30 business days.	The prompt-refund definition sets seven business days for credit card purchases.
+R06	refunds	contradicted	260.5	A carrier must automatically refund a lost checked bag fee even if the passenger never files a report.	§ 260.5(b) conditions the obligation on a mishandled baggage report.
+R07	refunds	contradicted	260.7	The carrier may treat silence as consent to a travel voucher instead of a refund.	§ 260.7 requires affirmative agreement.
+R08	refunds	absent		Airlines must cover the cost of airport parking after a flight cancellation.	The part does not require reimbursement for airport parking.
+F09	ftc	supported	429.0	Interest and service charges count toward the purchase price for a door-to-door sale.	§ 429.0(e) includes both in the total price.
+F10	ftc	supported	429.0	A buyer’s invitation to a salesperson does not by itself put the sale outside the door-to-door rule.	§ 429.0(a) expressly includes sales following a buyer invitation if the definition is otherwise met.
+F11	ftc	supported	429.0	A sale concluded entirely by telephone without any other contact before delivery is excluded from the door-to-door sale definition.	§ 429.0(a)(4) describes that exclusion.
+F12	ftc	supported	429.0	A course of instruction can qualify as a consumer service even if the buyer takes it for work.	§ 429.0(b) includes courses regardless of the reason for taking them.
+F13	ftc	supported	429.1	If the presentation is mainly in Spanish, a covered door-to-door seller must provide the completed contract copy or receipt in Spanish.	§ 429.1(a) ties the document language to the language principally used in the oral presentation.
+F14	ftc	supported	429.1	A covered seller must give the customer two copies of a completed cancellation form when the customer agrees to buy.	§ 429.1(b) requires a completed form in duplicate at the time of agreement.
+F15	ftc	supported	429.1	After a valid cancellation, the seller must return trade-in property in substantially the condition in which it was received.	§ 429.1(g)(ii) requires return in substantially as good condition.
+F16	ftc	supported	429.1	When filling in the deadline on a cancellation notice, the seller cannot pick a date before the third business day after the transaction.	§ 429.1(c) sets the third business day as the earliest date.
+F17	ftc	supported	429.2	A state law that allows sellers to penalize covered buyers for exercising the cancellation right counts as directly inconsistent with the federal rule.	§ 429.2(b) identifies fees and penalties for exercising the right as inconsistent.
+F18	ftc	supported	429.3	A vehicle dealer with a permanent place of business is exempt under this part for vehicles sold at a temporary tent sale.	§ 429.3(a) exempts temporary vehicle sales when the dealer has a permanent place of business.
+F19	ftc	contradicted	429.0	Thanksgiving counts as a business day under the cooling-off rule.	§ 429.0(f) names Thanksgiving as a federal holiday excluded from the calculation.
+F20	ftc	contradicted	429.0	A $25 transaction at a buyer’s residence is excluded solely because its price is below the door-to-door threshold.	§ 429.0(a) includes home sales at $25 or more if the other conditions are met.
+F21	ftc	contradicted	429.0	The home repair exclusion also covers a separate new service sold during the visit that has nothing to do with the requested repair.	§ 429.0(a)(5) excludes qualifying repairs but carves additional services out of that exclusion.
+F22	ftc	contradicted	429.1	The seller can wait until after the buyer signs and leaves to provide the first written copy of the covered sales contract or receipt.	§ 429.1(a) requires the receipt or contract copy at execution.
+F23	ftc	contradicted	429.1	A covered contract can give the required cancellation statement in plain 8-point type.	§ 429.1(a) requires bold type of at least 10 points.
+F24	ftc	contradicted	429.1	The seller may assign the buyer’s note to a finance company on the first business day after signing.	§ 429.1(h) prohibits transfer before midnight on the fifth business day.
+F25	ftc	contradicted	429.3	A seller with no permanent location qualifies for the temporary vehicle sale exemption solely by selling at an auction.	§ 429.3(a) conditions the vehicle exemption on a permanent place of business.
+F26	ftc	absent		Sellers must retain a video of each covered sales presentation for a year.	The part has no video recording or retention requirement.
+F27	ftc	absent		A buyer can check the status of a cancellation in a seller’s online portal.	The part specifies cancellation notices and seller duties without specifying a portal.
+F28	ftc	absent		The FTC provides a Spanish-language hotline dedicated to cooling-off cancellations.	The part addresses the language of sales documents without describing an FTC hotline.
+B09	boarding	supported	250.2a	When a flight is oversold, the carrier has to keep involuntary bumping to the smallest practicable number of passengers with confirmed reservations.	§ 250.2a states that duty.
+B10	boarding	supported	250.2b	Accepting compensation after an involuntary bump does not by itself make a passenger a volunteer.	§ 250.2b(a) makes that distinction.
+B11	boarding	supported	250.2b	If the airline orally offers a free flight to a potential volunteer, it must describe the material restrictions aloud at the same time.	§ 250.2b(c) requires concurrent oral disclosure for an oral offer.
+B12	boarding	supported	250.3	The boarding priority rules must be written so that an average passenger can understand them.	§ 250.3(a) sets that standard.
+B13	boarding	supported	250.6	A passenger moved to a cheaper section of the plane at no extra charge is entitled to an appropriate fare refund.	§ 250.6(c) preserves the refund when the new section charges a lower fare.
+B14	boarding	supported	250.6	Comparable transportation at no extra cost can remove bumping compensation eligibility if it is scheduled to reach the final destination within an hour of the original scheduled arrival and there is no next stopover.	§ 250.6(d) sets that timing exception for an itinerary with no next stopover.
+B15	boarding	supported	250.7	The restriction on removing an eligible boarded passenger has an exception for disruptive behavior.	§ 250.7(b)(2) excludes obscene, disruptive, or otherwise unlawful behavior.
+B16	boarding	supported	250.8	If an alternate ride arranged for the passenger’s convenience leaves before compensation can be handed over, the airline has 24 hours from denied boarding to tender the payment.	§ 250.8(b) allows mail or other means within 24 hours in that situation.
+B17	boarding	supported	250.10	An airline required to report denied boarding data must submit the relevant report within 30 days after the quarter ends.	§ 250.10(a) states the filing deadline.
+B18	boarding	supported	250.11	The required notice may be printed on a separate sheet that accompanies the ticket.	§ 250.11(b) allows a separate piece of paper.
+B19	boarding	contradicted	250.1	The definition of a stopover includes a planned break of exactly four hours.	The definition requires a scheduled interruption exceeding four hours.
+B20	boarding	contradicted	250.2	Except for the boarded-passenger provision, the scope of the part includes covered scheduled segments on aircraft designed for as few as 20 passengers.	§ 250.2 specifies a minimum designed capacity of 30.
+B21	boarding	contradicted	250.2b	A carrier may wait until after an oversold passenger asks before first offering compensation owed for a bump.	§ 250.2b(d) requires a proactive offer.
+B22	boarding	contradicted	250.6	A safety-related substitution of a smaller aircraft can never make an involuntarily bumped passenger ineligible for compensation.	§ 250.6(b) expressly provides that exception.
+B23	boarding	contradicted	250.7	The boarded-passenger protection has no exception for passenger health risks.	§ 250.7(b)(1) includes health risks.
+B24	boarding	contradicted	250.8	When the special rule for early-departing alternate transportation applies, the airline has seven days to tender compensation.	§ 250.8(b) requires tender within 24 hours.
+B25	boarding	contradicted	250.10	The quarterly denied boarding report must include data for inbound international flights.	§ 250.10(a) explicitly excludes such data.
+B26	boarding	absent		An airline must reimburse parking when a passenger gives up a seat on an oversold flight.	The part defines boarding compensation without a separate parking reimbursement obligation.
+B27	boarding	absent		Airlines must let volunteers join the bumping list through a mobile app.	The part requires asking for volunteers without specifying an app.
+B28	boarding	absent		Travel agents must keep copies of overbooking signs for two years.	The part contains notice obligations without that retention period.
+R09	refunds	supported	260.2	A paid optional service related to air travel can count as an ancillary service.	The definition covers optional air-travel services provided for a fee beyond passenger transportation.
+R10	refunds	supported	260.2	Moving a passenger to a different departure airport qualifies as a significant flight change.	The definition of a significantly delayed or changed flight includes a different origination airport.
+R11	refunds	supported	260.4	A ticket agent’s collection of a non-baggage ancillary fee does not relieve the operating carrier of the refund duty when it fails to provide the service through no fault of the customer.	§ 260.4(a) assigns the refund to the operating carrier in that situation.
+R12	refunds	supported	260.5	The clock for measuring a baggage delay starts when the passenger has an opportunity to get off the plane at the final destination.	§ 260.5(a) defines this as the beginning of the delay.
+R13	refunds	supported	260.5	A checked-bag fee refund under this section must be worth at least the fee paid for the bag.	§ 260.5(e) establishes the minimum value.
+R14	refunds	supported	260.6	A voucher offered explicitly in place of a required airfare refund must remain redeemable for at least five years from issuance.	§ 260.6(c)(2) sets the minimum validity period.
+R15	refunds	supported	260.6	An airline offering travel credit instead of a required refund must clearly tell the consumer about the right to a full refund.	§ 260.6(c)(1)(ii) requires clear and conspicuous notice of that right.
+R16	refunds	supported	260.8	The carrier must disclose material blackout dates by the time it offers a credit or voucher under the rule.	§ 260.8 includes blackout dates among material restrictions and sets the timing.
+R17	refunds	supported	260.9	A carrier must promptly inform affected passengers of a significant flight delay or change.	§ 260.9(a) requires timely notice.
+R18	refunds	supported	260.10	A customer can agree to a different form of refund if the alternative is a cash equivalent.	§ 260.10 provides this exception to the original-payment rule.
+R19	refunds	contradicted	260.2	A two-hour later arrival is enough on its own for an international itinerary to count as significantly delayed.	The arrival-delay threshold is six hours for international itineraries.
+R20	refunds	contradicted	260.4	A carrier that collected an ancillary fee may keep it solely because a service failure due to its equipment affected every customer who paid.	§ 260.4(a) requires a refund for a service failure without customer fault, and (b) addresses all-passenger failures.
+R21	refunds	contradicted	260.5	Baggage delay starts when the traveler checks the bag at the origin airport.	§ 260.5(a) starts the delay at the opportunity to deplane at the final destination.
+R22	refunds	contradicted	260.5	A carrier required to refund a $35 checked-bag fee may issue $20 and keep the rest.	§ 260.5(e) requires a refund at least equal to the fee.
+R23	refunds	contradicted	260.6	A credit offered explicitly in place of a required airfare refund can expire after just one year.	§ 260.6(c)(2) sets a five-year minimum.
+R24	refunds	contradicted	260.8	The carrier may wait until a consumer accepts a refund alternative before disclosing its material blackout dates.	§ 260.8 requires disclosure by the time of the offer.
+R25	refunds	contradicted	260.10	A carrier may subtract a processing fee from a refund that is due under this part.	§ 260.10 explicitly prohibits retaining a processing fee.
+R26	refunds	absent		The carrier must issue a hotel voucher when a flight cancellation strands a passenger overnight.	The part addresses refunds and alternatives without imposing a hotel voucher requirement.
+R27	refunds	absent		When sending a flight refund notice, an airline must include a QR code.	The notice requirements specify information and delivery channels without requiring a QR code.
+R28	refunds	absent		Every carrier covered by the refund rule must publish an annual average refund wait time.	The part does not specify publication of that metric.
+S01	shipping	supported	435.1	The definition of an online merchandise order does not depend on how the buyer pays.	§ 435.1(a) defines covered order methods regardless of payment method.
+S02	shipping	supported	435.1	A completed order normally requires the seller to receive both payment and the information it needs to process and ship the order.	§ 435.1(c) defines receipt in terms of the required information and tender or authorization, subject to its exceptions.
+S03	shipping	supported	435.1	Packing an order and placing it on a warehouse shelf does not count as shipment.	§ 435.1(e) requires physical possession by the carrier.
+S04	shipping	supported	435.2	If an online seller gives no clear shipping estimate and the customer does not apply for seller credit, the seller needs a reasonable basis to expect shipment within 30 days of receiving a completed order.	§ 435.2(a)(1)(ii) sets the default and provides a different deadline for a buyer applying for seller credit.
+S05	shipping	supported	435.2	When a seller cannot meet the applicable shipping deadline, the delay option must ordinarily let the customer choose between waiting and cancelling for a prompt refund.	§ 435.2(b)(1) specifies those options, while (b)(4) permits seller-initiated cancellation with notice and refund.
+S06	shipping	supported	435.2	When a seller tells the buyer it cannot estimate the length of a delay, the seller must give its reasons for the delay.	§ 435.2(a)(3)(ii) requires the reasons.
+S07	shipping	supported	435.2	A customer who agrees to an indefinite shipping delay can still cancel after the original deadline and before the goods are sent if they notify the seller.	§ 435.2(b)(1)(iii)(B) gives the buyer that continuing right.
+S08	shipping	supported	435.2	When a buyer has the right to cancel an unshipped order under this part, the seller must furnish a way to notify it at the seller’s expense.	§ 435.2(b)(3) specifies an adequate means at the seller’s expense.
+S09	shipping	supported	435.3	After a compliant first shipment, subsequent installments of a magazine subscription are outside the rule.	§ 435.3(a)(1) exempts serial deliveries after the compliant initial shipment.
+S10	shipping	supported	435.3	Orders of growing plants are excluded from this rule.	§ 435.3(a)(2) excludes seeds and growing plants.
+S11	shipping	contradicted	435.1	A seller counts an order as shipped as soon as it prints the shipping label even if the seller still has the goods.	§ 435.1(e) requires actual physical possession by the carrier.
+S12	shipping	contradicted	435.1	If the seller is the creditor in a credit sale, it may take two billing cycles from the date the refund right vests to send a refund and still be prompt.	§ 435.1(b)(2) sets one billing cycle for the refund described in (d)(2)(i).
+S13	shipping	contradicted	435.2	When a buyer applies for credit from the seller at the time of ordering and no shipping time is clearly stated, the rule still allows only 30 days.	§ 435.2(a)(1)(ii) provides 50 days in that circumstance.
+S14	shipping	contradicted	435.2	A seller that chooses to send a revised shipping date may pick it arbitrarily without any reasonable basis.	§ 435.2(a)(2) requires a reasonable basis for the revised date.
+S15	shipping	contradicted	435.2	The seller may make the first delay-option offer after the applicable shipping deadline has passed.	§ 435.2(b)(1) sets the applicable deadline as the latest time for an offer.
+S16	shipping	contradicted	435.2	A seller that cancels because it is unable to ship may keep payment for the unshipped order as long as it sends a cancellation notice.	§ 435.2(b)(4) requires a prompt refund along with the notice.
+S17	shipping	contradicted	435.3	The rule applies to collect-on-delivery orders in the same way as it applies to prepaid orders.	§ 435.3(a)(3) excludes collect-on-delivery orders.
+S18	shipping	absent		A seller must give the buyer a tracking number for each shipment.	The rule defines shipment and imposes delay obligations without requiring a tracking number.
+S19	shipping	absent		A buyer who accepts delayed shipping earns a 10 percent discount.	The rule gives the buyer delay and cancellation options without granting a discount.
+S20	shipping	absent		Sellers must publish the percentage of online orders they ship on time each month.	The rule discusses records in enforcement actions without requiring monthly public metrics.
+W01	warranty	supported	701.1	A product purchased solely for industrial use is excluded from the definition of consumer product for this part.	§ 701.1(b) excludes products purchased solely for commercial or industrial use.
+W02	warranty	supported	701.1	For an online warranty, information on the face of the warranty appears close to where the warranty text starts.	§ 701.1(j)(3) defines the term for electronic warranties.
+W03	warranty	supported	701.1	A warrantor can elect to give a refund if the consumer is willing to take it.	§ 701.1(e)(3)(ii) allows that option.
+W04	warranty	supported	701.2	The disclosure requirements in this part cover written warranties on consumer products that actually cost the consumer more than $15.	§ 701.2 states the threshold.
+W05	warranty	supported	701.3	When a covered written warranty can only be enforced by the original buyer, it must identify who the warranty extends to.	§ 701.3(a)(1) requires that disclosure when enforceability is limited.
+W06	warranty	supported	701.3	A covered written warranty must specify the duration or another way to measure how long coverage lasts.	§ 701.3(a)(4) requires the duration or other measurement.
+W07	warranty	supported	701.3	A covered written warranty must explain the steps customers should follow to obtain warranty performance.	§ 701.3(a)(5) requires a step-by-step explanation.
+W08	warranty	supported	701.3	A covered written warranty must disclose available informal dispute resolution if the warrantor has chosen a mechanism under Part 703.	§ 701.3(a)(6) requires information about such a mechanism.
+W09	warranty	supported	701.3	The disclosure exemption for qualifying third-party seals requires the issuer to provide the disclosures free to consumers upon written request.	§ 701.3(b)(2) makes this a condition of the exemption.
+W10	warranty	supported	701.4	If returning a registration card is a prerequisite for warranty coverage and performance, the warranty must say so.	§ 701.4 expressly requires the disclosure.
+W11	warranty	contradicted	701.1	A warrantor may insist on a refund even when the customer refuses and a replacement is available.	§ 701.1(e)(3) restricts refunds to consumer agreement or inability to replace combined with impractical or untimely repair.
+W12	warranty	contradicted	701.2	A product that actually cost the consumer exactly $15 meets this part’s price threshold for written warranty disclosure.	§ 701.2 requires a price greater than $15.
+W13	warranty	contradicted	701.3	The required disclosures for a covered written warranty may be scattered across multiple documents.	§ 701.3(a) requires disclosure in a single document.
+W14	warranty	contradicted	701.3	A covered written warranty can omit its start date or event even when the warranty starts at a time other than purchase.	§ 701.3(a)(4) requires the start point when it differs from purchase.
+W15	warranty	contradicted	701.3	A covered written warranty can keep a cap on consequential damages undisclosed.	§ 701.3(a)(8) requires disclosure of exclusions or limits on relief.
+W16	warranty	contradicted	701.3	A qualifying third-party seal issuer can keep its disclosure exemption while charging consumers for disclosures requested in writing.	§ 701.3(b)(2) requires those disclosures to be free.
+W17	warranty	contradicted	701.4	A warrantor may leave the warranty silent when returning the card reasonably appears mandatory but is actually optional.	§ 701.4 requires disclosure that returning the card is optional in that situation.
+W18	warranty	absent		The warrantor must acknowledge a warranty claim within 48 hours of receiving it.	Part 701 requires procedure disclosures without prescribing an acknowledgment deadline.
+W19	warranty	absent		Every written consumer product warranty must provide at least one year of coverage.	The part requires disclosing the length of coverage without setting a minimum.
+W20	warranty	absent		A written warranty must include a prepaid return label for defective products.	The part requires disclosure of coverage and procedure without requiring a prepaid label.
