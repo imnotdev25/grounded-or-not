@@ -58,6 +58,27 @@ The exact-match verifier accepted 3 of 62 supported claims and rejected all 62 u
 
 The snapshots contain extracted regulatory text, including section headings and paragraphs. The claims were authored for this benchmark and have had one labeling pass. Results describe these five documents and may change on authentic support answers or new policies.
 
+## Adversarial stress test
+
+```sh
+python3 run_benchmark.py --suite adversarial
+```
+
+The [100 stress inputs](benchmark/adversarial.tsv) are separate from the 124-claim benchmark. Each of 20 matched groups starts from the same source clause and changes one aspect of the input. The expected verdict stays supported after formatting changes and paraphrases. It becomes unsupported after a factual change, a scope change, or the introduction of a fact absent from the document.
+
+| Perturbation | Correct verifier decisions |
+| --- | ---: |
+| Formatting only (capitalization, spacing, or punctuation) | 15/20 |
+| Meaning-preserving paraphrase | 0/20 |
+| Near miss (such as 48 hours instead of 24) | 20/20 |
+| Scope or condition change | 20/20 |
+| Invented policy detail | 20/20 |
+| Total | 75/100 |
+
+There were 25 false rejections, zero false acceptances, and zero groups with all five decisions correct. A baseline that always returns `unsupported` would score 60/100. The five formatting failures changed straight or curly quotation marks or apostrophes.
+
+TF-IDF found the labeled section at rank one for 69/80 claims with evidence, and BM25 for 73/80. Both found it in the top three for 80/80 and returned candidates for all 60 unsupported claims. Section matches measure where retrieval looked. A result from the correct section can still contain the wrong passage or contradict the claim. This suite uses single authored claims, shared source clauses, and the same five policy documents as the core set.
+
 ## What to try next
 
 1. **Test a local three-way entailment model.** Compare the model on hand-labeled evidence and on retrieved passages. The gap would help identify how much error comes from retrieval. Track false support on contradictions and absent claims alongside macro F1. [ContractNLI](https://aclanthology.org/2021.findings-emnlp.164/) · [DeBERTa NLI model card](https://huggingface.co/cross-encoder/nli-deberta-v3-small)

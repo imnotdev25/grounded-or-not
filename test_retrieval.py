@@ -3,7 +3,7 @@ import json
 import subprocess
 import sys
 import unittest
-from collections import Counter
+from collections import Counter, defaultdict
 
 from checker import normalize, statements
 from retrieval import METHODS, PassageIndex
@@ -64,3 +64,42 @@ class RetrievalTest(unittest.TestCase):
                 self.assertEqual(metrics["hit_at_3"], hits_by_label)
                 self.assertLessEqual(metrics["hit_at_1"], metrics["hit_at_3"])
                 self.assertLessEqual(metrics["hit_at_3"], report["evidence_cases"])
+
+    def test_adversarial_suite_cli_reports_matched_groups(self):
+        result = subprocess.run(
+            [sys.executable, str(DATA.parent / "run_benchmark.py"), "--suite", "adversarial"],
+            capture_output=True, text=True, check=True,
+        )
+        report = json.loads(result.stdout)
+        cases = report["cases"]
+        policies = json.loads((DATA / "policies.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["claims"], 100)
+        self.assertEqual(len({case["id"] for case in cases}), 100)
+        self.assertEqual(len({case["claim"] for case in cases}), 100)
+        self.assertEqual(report["evidence_cases"], 80)
+        expected = {"format": "supported", "paraphrase": "supported", "near_miss": "contradicted",
+                    "scope_flip": "contradicted", "invention": "absent"}
+        groups = defaultdict(list)
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                self.assertEqual(len(statements(case["claim"])), 1)
+                self.assertTrue(case["rationale"].strip())
+                self.assertEqual(case["label"], expected[case["variant"]])
+                if case["label"] == "absent":
+                    self.assertIsNone(case["gold_section"])
+                else:
+                    self.assertIn(case["gold_section"], policies[case["document"]]["passages"])
+                groups[case["group"]].append(case)
+        self.assertEqual(len(groups), 20)
+        for group, members in groups.items():
+            with self.subTest(group=group):
+                self.assertCountEqual([case["variant"] for case in members], list(expected))
+                self.assertEqual(len({case["document"] for case in members}), 1)
+                self.assertEqual(len({case["gold_section"] for case in members
+                                      if case["gold_section"]}), 1)
+        summary = report["stress_test"]
+        self.assertEqual(summary["groups"], len(groups))
+        self.assertEqual(sum(item["claims"] for item in summary["by_variant"].values()), 100)
+        verdicts = report["exact_verdicts"]
+        self.assertEqual(sum(item["correct"] for item in summary["by_variant"].values()),
+                         verdicts["true_positive"] + verdicts["true_negative"])

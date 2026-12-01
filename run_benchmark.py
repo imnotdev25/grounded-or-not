@@ -1,7 +1,9 @@
 """Evaluate evidence retrieval and exact-match verdicts on labeled policy claims."""
 
+import argparse
 import csv
 import json
+from collections import defaultdict
 from pathlib import Path
 
 from checker import check, normalize, statements
@@ -9,11 +11,12 @@ from retrieval import METHODS, PassageIndex
 
 
 DATA = Path(__file__).resolve().parent / "benchmark"
+SUITES = {"core": "claims.tsv", "adversarial": "adversarial.tsv"}
 
 
-def evaluate() -> dict:
+def evaluate(suite: str = "core") -> dict:
     policies = json.loads((DATA / "policies.json").read_text(encoding="utf-8"))
-    with (DATA / "claims.tsv").open(encoding="utf-8", newline="") as handle:
+    with (DATA / SUITES[suite]).open(encoding="utf-8", newline="") as handle:
         claims = list(csv.DictReader(handle, delimiter="\t"))
 
     indexes = {}
@@ -65,6 +68,8 @@ def evaluate() -> dict:
                 for method, positions in rankings.items()
             },
         })
+        if suite == "adversarial":
+            details[-1].update(group=case["group"], variant=case["variant"])
 
     evidence_cases = sum(bool(case["section"]) for case in claims)
     for metrics in retrieval.values():
@@ -83,9 +88,29 @@ def evaluate() -> dict:
                 for method in retrieval
             }
         by_label[label] = summary
-    return {"claims": len(claims), "evidence_cases": evidence_cases, "retrieval": retrieval,
-            "exact_verdicts": verdicts, "by_label": by_label, "cases": details}
+    report = {"claims": len(claims), "evidence_cases": evidence_cases, "retrieval": retrieval,
+              "exact_verdicts": verdicts, "by_label": by_label, "cases": details}
+    if suite == "adversarial":
+        report["stress_test"] = summarize_perturbations(details)
+    return report
+
+
+def summarize_perturbations(cases: list[dict]) -> dict:
+    by_variant = defaultdict(lambda: {"claims": 0, "correct": 0})
+    group_results = defaultdict(list)
+    for case in cases:
+        expected_support = case["label"] == "supported"
+        correct = (case["verdict"] == "supported") == expected_support
+        summary = by_variant[case["variant"]]
+        summary["claims"] += 1
+        summary["correct"] += correct
+        group_results[case["group"]].append(correct)
+    return {"by_variant": dict(by_variant), "groups": len(group_results),
+            "groups_all_correct": sum(all(results) for results in group_results.values())}
 
 
 if __name__ == "__main__":
-    print(json.dumps(evaluate(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--suite", choices=SUITES, default="core")
+    args = parser.parse_args()
+    print(json.dumps(evaluate(args.suite), indent=2))
